@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raíces Seguras: Protección Integral y Creatividad</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+    :root {
+        --primary: #1e40af;
+        --secondary: #ea580c;
+        --accent: #059669;
+        --dark-bg: #0f172a;
+        --dark-card: #1e293b;
+        --dark-text: #f1f5f9;
+    }
+    
+    body {
+        font-family: 'Poppins', sans-serif;
+        background-color: #f0f4f8;
+        color: #1e293b;
+        transition: all 0.3s ease;
+    }
+    
+    body.dark-mode {
+        background-color: var(--dark-bg);
+        color: var(--dark-text);
+    }
+    
+    .section-card {
+        background: white;
+        border-radius: 16px;
+        padding: 2.5rem;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        margin-bottom: 2.5rem;
+        transition: all 0.3s ease;
+    }
+    
+    .dark-mode .section-card {
+        background: var(--dark-card);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+    
+    .interactive-slider {
+        -webkit-appearance: none;
+        width: 100%;
+        height: 12px;
+        border-radius: 6px;
+        background: #cbd5e1;
+        outline: none;
+        transition: all 0.2s;
+    }
+    
+    .dark-mode .interactive-slider {
+        background: #475569;
+    }
+    
+    .interactive-slider::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: #3b82f6;
+        cursor: pointer;
+        border: 4px solid white;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    }
+    
+    .dark-mode .interactive-slider::-webkit-slider-thumb {
+        border: 4px solid #1e293b;
+    }
+    
+    .policy-badge {
+        display: inline-block;
+        padding: 0.35rem 1rem;
+        border-radius: 9999px;
+        font-size: 0.85rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        color: white;
+        margin-bottom: 0.75rem;
+    }
+    
+    .badge-semilla { background-color: #64748b; }
+    .badge-cimiento { background-color: #0ea5e9; }
+    .badge-nucleo { background-color: #ea580c; }
+    
+    .icon-lg { font-size: 2rem; margin-right: 1rem; }
+    
+    .formula-box {
+        background: #fef3c7;
+        border: 1px dashed #f59e0b;
+        padding: 1rem;
+        border-radius: 8px;
+        font-family: monospace;
+        font-size: 1.1rem;
+    }
+    
+    .dark-mode .formula-box {
+        background: #4a044e;
+        border-color: #a855f7;
+        color: #f0f4f8;
+    }
+    
+    .policy-option:checked + label {
+        transform: scale(1.05);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        border-color: #3b82f6;
+        z-index: 10;
+    }
+    
+    /* Animaciones para la sección de coberturas */
+    .coverage-card {
+        transition: all 0.3s ease;
+        overflow: hidden;
+        position: relative;
+    }
+    
+    .coverage-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+    }
+    
+    .coverage-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.3s ease;
+    }
+    
+    .coverage-card:hover::before {
+        transform: scaleX(1);
+    }
+    
+    /* Botón de modo oscuro */
+    .theme-toggle {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 1000;
+        background: white;
+        border: none;
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    
+    .dark-mode .theme-toggle {
+        background: var(--dark-card);
+        color: var(--dark-text);
+    }
+    
+    /* Botón de scroll to top */
+    .scroll-top {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        z-index: 1000;
+        background: var(--primary);
+        color: white;
+        border: none;
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        cursor: pointer;
+        opacity: 0;
+        transition: all 0.3s ease;
+    }
+    
+    .scroll-top.visible {
+        opacity: 1;
+    }
+    
+    /* Animaciones de entrada */
+    .fade-in {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    
+    .fade-in.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    
+    /* Efectos de gradiente en títulos */
+    .gradient-text {
+        background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+    
+    .dark-mode .gradient-text {
+        background: linear-gradient(90deg, #60a5fa, #a78bfa);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+    
+    /* Mejoras para el header */
+    .main-header {
+        background: linear-gradient(135deg, #1e40af, #3b82f6);
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .main-header::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+        background-size: cover;
+    }
+    
+    /* Efectos de hover en cards de equipo */
+    .team-card {
+        transition: all 0.3s ease;
+    }
+    
+    .team-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+    
+    .dark-mode .team-card:hover {
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
+    
+    /* Animación de pulsación para elementos importantes */
+    @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+        100% { transform: scale(1); }
+    }
+    
+    .pulse {
+        animation: pulse 2s infinite;
+    }
+
+    /* CORRECCIONES DE COLORES PARA MODO OSCURO */
+    .dark-mode .text-gray-700 {
+        color: #e2e8f0 !important;
+    }
+    
+    .dark-mode .text-gray-600 {
+        color: #cbd5e1 !important;
+    }
+    
+    .dark-mode .text-gray-500 {
+        color: #94a3b8 !important;
+    }
+    
+    .dark-mode .text-blue-800 {
+        color: #93c5fd !important;
+    }
+    
+    .dark-mode .text-green-800 {
+        color: #86efac !important;
+    }
+    
+    .dark-mode .text-orange-600 {
+        color: #fdba74 !important;
+    }
+    
+    .dark-mode .text-blue-600 {
+        color: #93c5fd !important;
+    }
+    
+    .dark-mode .text-green-600 {
+        color: #86efac !important;
+    }
+    
+    .dark-mode .text-purple-600 {
+        color: #c4b5fd !important;
+    }
+    
+    .dark-mode .text-indigo-600 {
+        color: #a5b4fc !important;
+    }
+    
+    .dark-mode .text-orange-500 {
+        color: #fdba74 !important;
+    }
+    
+    .dark-mode .text-blue-500 {
+        color: #93c5fd !important;
+    }
+    
+    .dark-mode .text-green-500 {
+        color: #86efac !important;
+    }
+    
+    .dark-mode .text-purple-500 {
+        color: #c4b5fd !important;
+    }
+    
+    .dark-mode .bg-blue-50 {
+        background-color: #1e3a8a !important;
+    }
+    
+    .dark-mode .bg-green-50 {
+        background-color: #065f46 !important;
+    }
+    
+    .dark-mode .bg-purple-50 {
+        background-color: #5b21b6 !important;
+    }
+    
+    .dark-mode .bg-orange-50 {
+        background-color: #9a3412 !important;
+    }
+</style>
+</head>
+<body class="p-6 md:p-12 max-w-6xl mx-auto">
+    <!-- Botón de modo oscuro -->
+    <button class="theme-toggle" id="themeToggle">
+        <i class="fas fa-moon" id="themeIcon"></i>
+    </button>
+    
+    <!-- Botón de scroll to top -->
+    <button class="scroll-top" id="scrollTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+    
+    <!-- HEADER & INTRO -->
+    <header class="text-center mb-12 main-header text-white p-6 rounded-xl relative fade-in">
+        <h1 class="text-4xl md:text-6xl font-extrabold mb-3 tracking-tight">RAÍCES SEGURAS</h1>
+        <p class="text-xl text-blue-200">El Incentivo Final: Creatividad y Soluciones Reales</p>
+        <div class="mt-6 flex justify-center">
+            <div class="w-24 h-1 bg-white rounded-full"></div>
+        </div>
+    </header>
+    
+<!-- SECCIÓN 1: CONTEXTO Y FUENTES CONFIABLES -->
+<section class="section-card border-t-4 border-orange-500 fade-in">
+    <h2 class="text-3xl font-bold mb-6 text-orange-600 flex items-center">
+        <i class="fa-solid fa-earth-americas icon-lg"></i>
+        1. Fundamento en Investigación (Gentrificación)
+    </h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div>
+            <p class="text-lg mb-4 font-semibold">El problema es real, documentado por fuentes confiables:</p>
+            <ul class="space-y-3 text-gray-700 dark:text-black">
+                <li class="flex items-start"><i class="fa-solid fa-location-dot text-red-500 mt-1 mr-2"></i> La gentrificación pisa fuerte en CDMX, Oaxaca y Mérida (El Economista).</li>
+                <li class="flex items-start"><i class="fa-solid fa-house-damage text-red-500 mt-1 mr-2"></i> La SCJN ha invalidado aumentos del predial en Mérida por riesgo de desplazamiento.</li>
+                <li class="flex items-start"><i class="fa-solid fa-money-bill-wave text-red-500 mt-1 mr-2"></i> El precio de la vivienda se dispara en Monterrey y otras urbes (El Financiero).</li>
+            </ul>
+            <div class="mt-6 p-4 bg-orange-50 rounded-lg text-sm italic">
+                <p>Raíces Seguras no es una idea abstracta; responde a una emergencia social y legal en México.</p>
+            </div>
+        </div>
+        <div class="relative h-64">
+            <canvas id="researchChart"></canvas>
+        </div>
+    </div>
+</section>
+
+<!-- SECCIÓN 2: SIMULACIÓN INTERACTIVA (AUMENTO RENTA) -->
+<section class="section-card border-t-4 border-blue-500 fade-in">
+    <h2 class="text-3xl font-bold mb-6 text-blue-600 flex items-center">
+        <i class="fa-solid fa-chart-line icon-lg"></i>
+        2. Simulación: Aumento Abrupto de Renta (Hogares y Locales)
+    </h2>
+    <p class="mb-8 text-gray-600 dark:text-black">Compara el apoyo recibido bajo cada uno de los tres paquetes. (El Incremento Injustificado se calcula sobre el excedente del 10% de tolerancia inflacionaria).</p>
+    <div class="bg-blue-50 p-6 rounded-xl border border-blue-200">
+       
+        <!-- Selector de Póliza -->
+        <div class="mb-8 flex flex-wrap justify-center gap-4">
+            <h3 class="w-full text-center font-bold text-lg text-blue-800 dark:text-black mb-3">Nivel de Póliza (Renta Injustificada)</h3>
+            <!-- Semilla Option -->
+            <input type="radio" id="renta-semilla" name="policyLevel" value="0.20" class="policy-option hidden" checked>
+            <label for="renta-semilla" class="flex flex-col items-center p-4 w-32 border-2 border-gray-400 rounded-lg cursor-pointer transition duration-300 hover:shadow-xl bg-white">
+                <span class="policy-badge badge-semilla">Semilla</span>
+                <span class="text-2xl font-bold text-gray-800 dark:text-black">20%</span>
+                <span class="text-xs text-gray-500 dark:text-black">Cobertura</span>
+            </label>
+            <!-- Cimiento Option -->
+            <input type="radio" id="renta-cimiento" name="policyLevel" value="0.40" class="policy-option hidden">
+            <label for="renta-cimiento" class="flex flex-col items-center p-4 w-32 border-2 border-blue-400 rounded-lg cursor-pointer transition duration-300 hover:shadow-xl bg-white">
+                <span class="policy-badge badge-cimiento">Cimiento</span>
+                <span class="text-2xl font-bold text-blue-800 dark:text-black">40%</span>
+                <span class="text-xs text-gray-500 dark:text-black">Cobertura</span>
+            </label>
+            <!-- Núcleo Option -->
+            <input type="radio" id="renta-nucleo" name="policyLevel" value="0.70" class="policy-option hidden">
+            <label for="renta-nucleo" class="flex flex-col items-center p-4 w-32 border-2 border-orange-400 rounded-lg cursor-pointer transition duration-300 hover:shadow-xl bg-white">
+                <span class="policy-badge badge-nucleo">Núcleo</span>
+                <span class="text-2xl font-bold text-orange-800 dark:text-black">70%</span>
+                <span class="text-xs text-gray-500 dark:text-black">Cobertura</span>
+            </label>
+        </div>
+        <!-- Sliders de Renta -->
+        <div class="mb-8">
+            <label class="block font-bold mb-2 text-gray-700 dark:text-black">Renta Anterior: <span id="labelRentaActual" class="text-blue-700 dark:text-black text-2xl font-extrabold">$30,000</span></label>
+            <input type="range" min="10000" max="60000" step="1000" value="30000" class="interactive-slider bg-blue-300" id="sliderRentaActual">
+        </div>
+        <div class="mb-8">
+            <label class="block font-bold mb-2 text-gray-700 dark:text-black">Nueva Renta Exigida: <span id="labelRentaNueva" class="text-red-600 dark:text-black text-2xl font-extrabold">$45,000</span></label>
+            <input type="range" min="10000" max="120000" step="1000" value="45000" class="interactive-slider bg-red-300" id="sliderRentaNueva">
+        </div>
+        <!-- Resultados -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mt-8 text-center">
+            <div class="p-4 bg-white rounded-lg shadow-md">
+                <div class="text-xs text-gray-500 dark:text-black uppercase font-bold">Aumento Bruto</div>
+                <div class="text-2xl font-bold text-gray-800 dark:text-black" id="resAumentoTotal"></div>
+            </div>
+            <div class="p-4 bg-white rounded-lg shadow-md">
+                <div class="text-xs text-gray-500 dark:text-black uppercase font-bold">Inc. Injustificado</div>
+                <div class="text-2xl font-bold text-gray-800 dark:text-black" id="resInjustificado"></div>
+            </div>
+            <div id="coverageResultBox" class="p-4 text-white rounded-lg shadow-lg border-2 border-white transition duration-500 pulse">
+                <div class="text-xs uppercase font-bold" id="resCoverageLabel">COBERTURA SEMILLA (20%)</div>
+                <div class="text-3xl font-extrabold" id="resCobertura"></div>
+                <div class="text-xs mt-1">APOYO MENSUAL</div>
+            </div>
+            <div class="p-4 bg-white rounded-lg shadow-md">
+                <div class="text-xs text-gray-500 dark:text-black uppercase font-bold">Pago Final del Cliente</div>
+                <div class="text-2xl font-bold text-blue-900 dark:text-black" id="resUsuario"></div>
+            </div>
+        </div>
+    </div>
+    <div class="formula-box mt-6">
+        <p>Fórmula Renta: Inc. Injustificado = (Nueva Renta - Renta Anterior) - (Renta Anterior × 10% Tolerancia)</p>
+    </div>
+</section>
+
+<!-- SECCIÓN 3: ESTUDIO DE CASO ILUSTRATIVO (EXPROPIACIÓN) -->
+<section class="section-card border-t-4 border-green-500 fade-in">
+    <h2 class="text-3xl font-bold mb-6 text-green-600 flex items-center">
+        <i class="fa-solid fa-handshake icon-lg"></i>
+        3. Estudio de Caso y Simulación: Protección Patrimonial (Expropiación)
+    </h2>
+   
+    <!-- Caso Estático -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-center bg-green-100 p-6 rounded-lg mb-8">
+        <div class="col-span-2">
+            <h3 class="text-xl font-bold mb-2 text-green-800 dark:text-black">Caso Fijo: Desplazamiento por Obra Pública (Sra. Elena)</h3>
+            <p class="text-gray-700 dark:text-black mb-4">La Sra. Elena recibe una compensación oficial de $800,000 MXN. El avalúo justo independiente es de $1,500,000 MXN.</p>
+            <p class="text-sm italic text-green-700 dark:text-black">La diferencia ($700,000) es el riesgo que Raíces Seguras cubre. Con la Póliza NÚCLEO, la Sra. Elena recibe el 100% de esta diferencia.</p>
+        </div>
+        <div class="text-center p-4 bg-white rounded-xl shadow-lg border-l-4 border-green-600">
+            <div class="text-xs text-gray-500 dark:text-black uppercase font-bold">Diferencia Cubierta (Núcleo)</div>
+            <div class="text-3xl font-extrabold text-green-600 dark:text-black my-2">$700,000 MXN</div>
+            <p class="text-xs text-gray-600 dark:text-black">Indemnización Total.</p>
+        </div>
+    </div>
+    <!-- Simulación Dinámica de Expropiación -->
+    <h3 class="text-xl font-bold mb-4 text-green-800 dark:text-black border-b pb-2 border-green-300">Simulación: ¿Cuánto cubre cada póliza en un caso genérico?</h3>
+    <div class="bg-green-50 p-6 rounded-xl border border-green-200">
+       
+        <!-- Selector de Póliza para Expropiación -->
+        <div class="mb-8 flex flex-wrap justify-center gap-4">
+            <h3 class="w-full text-center font-bold text-lg text-green-800 dark:text-black mb-3">Nivel de Póliza (Cobertura de Diferencia)</h3>
+            <!-- Semilla Option (30%) -->
+            <input type="radio" id="expro-semilla" name="exproPolicyLevel" value="0.30" class="policy-option hidden" checked>
+            <label for="expro-semilla" class="flex flex-col items-center p-4 w-32 border-2 border-gray-400 rounded-lg cursor-pointer transition duration-300 hover:shadow-xl bg-white">
+                <span class="policy-badge badge-semilla">Semilla</span>
+                <span class="text-2xl font-bold text-gray-800 dark:text-black">30%</span>
+                <span class="text-xs text-gray-500 dark:text-black">Cobertura</span>
+            </label>
+            <!-- Cimiento Option (60%) -->
+            <input type="radio" id="expro-cimiento" name="exproPolicyLevel" value="0.60" class="policy-option hidden">
+            <label for="expro-cimiento" class="flex flex-col items-center p-4 w-32 border-2 border-blue-400 rounded-lg cursor-pointer transition duration-300 hover:shadow-xl bg-white">
+                <span class="policy-badge badge-cimiento">Cimiento</span>
+                <span class="text-2xl font-bold text-blue-800 dark:text-black">60%</span>
+                <span class="text-xs text-gray-500 dark:text-black">Cobertura</span>
+            </label>
+            <!-- Núcleo Option (100%) -->
+            <input type="radio" id="expro-nucleo" name="exproPolicyLevel" value="1.00" class="policy-option hidden">
+            <label for="expro-nucleo" class="flex flex-col items-center p-4 w-32 border-2 border-orange-400 rounded-lg cursor-pointer transition duration-300 hover:shadow-xl bg-white">
+                <span class="policy-badge badge-nucleo">Núcleo</span>
+                <span class="text-2xl font-bold text-orange-800 dark:text-black">100%</span>
+                <span class="text-xs text-gray-500 dark:text-black">Cobertura</span>
+            </label>
+        </div>
+        <!-- Sliders de Valores -->
+        <div class="mb-8">
+            <label class="block font-bold mb-2 text-gray-700 dark:text-black">Compensación Oficial (MXN): <span id="labelCompensacionOficial" class="text-green-700 dark:text-black text-2xl font-extrabold">$800,000</span></label>
+            <input type="range" min="100000" max="2000000" step="100000" value="800000" class="interactive-slider bg-green-300" id="sliderCompensacionOficial">
+        </div>
+        <div class="mb-8">
+            <label class="block font-bold mb-2 text-gray-700 dark:text-black">Valor Justo de Avalúo (MXN): <span id="labelValorJusto" class="text-red-600 dark:text-black text-2xl font-extrabold">$1,500,000</span></label>
+            <input type="range" min="100000" max="3000000" step="100000" value="1500000" class="interactive-slider bg-red-300" id="sliderValorJusto">
+        </div>
+        <!-- Resultados de Expropiación -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mt-8 text-center">
+            <div class="p-4 bg-white rounded-lg shadow-md">
+                <div class="text-xs text-gray-500 dark:text-black uppercase font-bold">Diferencia Insuficiente</div>
+                <div class="text-2xl font-bold text-gray-800 dark:text-black" id="resDiferenciaInsuficiente"></div>
+            </div>
+            <div id="resExproCoberturaBox" class="p-4 text-white rounded-lg shadow-lg border-2 border-white transition duration-500 pulse">
+                <div class="text-xs uppercase font-bold" id="resExproCoverageLabel">INDEMNIZACIÓN (30%)</div>
+                <div class="text-3xl font-extrabold" id="resIndemnizacion"></div>
+                <div class="text-xs mt-1">APOYO DE PÓLIZA</div>
+            </div>
+            <div class="p-4 bg-white rounded-lg shadow-md md:col-span-2">
+                <div class="text-xs text-gray-500 dark:text-black uppercase font-bold">Monto Total Recibido (Comp. Oficial + Indem.)</div>
+                <div class="text-3xl font-bold text-blue-900 dark:text-black" id="resTotalCliente"></div>
+            </div>
+        </div>
+    </div>
+    <div class="formula-box mt-6 bg-green-50">
+        <p>Fórmula Expropiación: Diferencia Insuficiente = Valor Justo - Compensación Oficial</p>
+    </div>
+</section>
+
+<!-- SECCIÓN 4: CREATIVIDAD Y ORIGINALIDAD - LA RUTA DEL VALOR -->
+<section class="section-card border-t-4 border-purple-500 fade-in">
+    <h2 class="text-3xl font-bold mb-6 text-purple-600 flex items-center">
+        <i class="fa-solid fa-lightbulb icon-lg"></i>
+        4. Creatividad e Incentivos Adicionales
+    </h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-purple-50 p-4 rounded-lg text-center team-card">
+            <i class="fa-solid fa-file-shield text-purple-600 text-3xl mb-2"></i>
+            <h3 class="font-bold text-lg">Protección de Identidad Comercial</h3>
+            <p class="text-sm text-gray-700 dark:text-black mt-1">La póliza NÚCLEO incluye la Gestión Total del Registro de Marca ante el IMPI para negocios tradicionales. Protegemos el nombre, no solo el local.</p>
+        </div>
+        <div class="bg-purple-50 p-4 rounded-lg text-center team-card">
+            <i class="fa-solid fa-map-location-dot text-purple-600 text-3xl mb-2"></i>
+            <h3 class="font-bold text-lg">Alertas Territoriales</h3>
+            <p class="text-sm text-gray-700 dark:text-black mt-1">Ofrecemos reportes trimestrales (NÚCLEO) de inversión, licencias comerciales y densidad turística para anticipar el riesgo de gentrificación.</p>
+        </div>
+        <div class="bg-purple-50 p-4 rounded-lg text-center team-card">
+            <i class="fa-solid fa-gavel text-purple-600 text-3xl mb-2"></i>
+            <h3 class="font-bold text-lg">Asistencia Exclusiva (Núcleo)</h3>
+            <p class="text-sm text-gray-700 dark:text-black mt-1">Diseño de estrategia legal y territorial a 5 años. Consultoría especializada para la permanencia frente a proyectos de desarrollo.</p>
+        </div>
+    </div>
+</section>
+
+<!-- DETALLE DE COBERTURAS POR PAQUETE -->
+<section class="section-card mt-10 border-t-4 border-gray-500 fade-in">
+    <h2 class="text-2xl font-bold mb-6 text-gray-700 dark:text-black gradient-text">Resumen Detallado de Coberturas</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Columna Semilla -->
+        <div class="p-4 border-2 border-gray-300 rounded-lg coverage-card bg-white">
+            <span class="policy-badge badge-semilla">SEMILLA</span>
+            <h3 class="text-xl font-bold mb-3 dark:text-black">Protección Básica</h3>
+            <ul class="text-sm space-y-2 list-disc list-inside text-gray-700 dark:text-black">
+                <li>Desalojo: Hasta 30% gastos comprobables.</li>
+                <li>Expropiación: 30% de la diferencia justa.</li>
+                <li>Renta Injustificada: 20% del incremento injustificado.</li>
+                <li>Avalúo: Tarifa preferencial.</li>
+            </ul>
+        </div>
+        <!-- Columna Cimiento -->
+        <div class="p-4 border-2 border-blue-400 rounded-lg coverage-card bg-blue-50">
+            <span class="policy-badge badge-cimiento">CIMIENTO</span>
+            <h3 class="text-xl font-bold mb-3 dark:text-black">Protección Intermedia</h3>
+            <ul class="text-sm space-y-2 list-disc list-inside text-gray-700 dark:text-black">
+                <li>Desalojo: Hasta 60% gastos.</li>
+                <li>Expropiación: 60% de la diferencia justa.</li>
+                <li>Renta Injustificada: 40% del incremento.</li>
+                <li>Identidad Comercial: Guía y Tarifa Preferencial IMPI.</li>
+                <li>Reubicación: Gestoría y revisión de contratos.</li>
+            </ul>
+        </div>
+        <!-- Columna Núcleo -->
+        <div class="p-4 border-2 border-orange-400 rounded-lg coverage-card bg-orange-50">
+            <span class="policy-badge badge-nucleo">NÚCLEO</span>
+            <h3 class="text-xl font-bold mb-3 dark:text-black">Protección Total</h3>
+            <ul class="text-sm space-y-2 list-disc list-inside text-gray-700 dark:text-black">
+                <li>Desalojo: 100% gastos + Asistencia Integral.</li>
+                <li>Expropiación: 100% de la diferencia justa.</li>
+                <li>Renta Injustificada: 70% del incremento (hasta 12 meses).</li>
+                <li>Identidad Comercial: Registro, Monitoreo y Defensa IMPI.</li>
+                <li>Asistencia Exclusiva: Estrategia Territorial y Plan de Permanencia.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- SECCIÓN DEL EQUIPO -->
+<section class="section-card mt-10 border-t-4 border-indigo-500 fade-in">
+    <h2 class="text-2xl font-bold mb-6 text-indigo-600 flex items-center">
+        <i class="fa-solid fa-users icon-lg"></i>
+        Nuestro Equipo
+    </h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="team-card bg-white p-6 rounded-lg text-center">
+            <div class="w-20 h-20 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="fa-solid fa-user text-indigo-600 text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-2">Cedillo Magaña Kevin Neftalí</h3>
+        </div>
+        <div class="team-card bg-white p-6 rounded-lg text-center">
+            <div class="w-20 h-20 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="fa-solid fa-user text-indigo-600 text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-2">García Maldonado Dylan Francisco</h3>
+        </div>
+        <div class="team-card bg-white p-6 rounded-lg text-center">
+            <div class="w-20 h-20 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="fa-solid fa-user text-indigo-600 text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-2">Saldaña Amable Ana Sofía</h3>
+        </div>
+    </div>
+</section>
+
+<footer class="text-center text-gray-500 text-sm mt-12 pt-6 border-t border-gray-300">
+    Esta infografía interactiva es una representación del valor e impacto de Raíces Seguras.
+</footer>
+    
+    <script>
+        // --- UTILIDADES GENERALES ---
+        function formatMoney(amount) {
+            return '$' + new Intl.NumberFormat('es-MX').format(Math.round(amount));
+        }
+        
+        const policyDetailsMap = {
+            '0.20': { name: 'SEMILLA', color: 'gray', bg: 'bg-gray-500', percentage: '20%' },
+            '0.40': { name: 'CIMIENTO', color: 'blue', bg: 'bg-blue-500', percentage: '40%' },
+            '0.70': { name: 'NÚCLEO', color: 'orange', bg: 'bg-orange-500', percentage: '70%' },
+        };
+        
+        const expropiationPolicyDetailsMap = {
+            '0.30': { name: 'SEMILLA', bg: 'bg-gray-500', percentage: '30%' },
+            '0.60': { name: 'CIMIENTO', bg: 'bg-blue-500', percentage: '60%' },
+            '1.00': { name: 'NÚCLEO', bg: 'bg-orange-500', percentage: '100%' },
+        };
+        
+        // --- MODO OSCURO ---
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        const body = document.body;
+        
+        // Verificar preferencia del usuario
+        if (localStorage.getItem('darkMode') === 'enabled' || 
+            (!localStorage.getItem('darkMode') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            enableDarkMode();
+        }
+        
+        themeToggle.addEventListener('click', () => {
+            if (body.classList.contains('dark-mode')) {
+                disableDarkMode();
+            } else {
+                enableDarkMode();
+            }
+        });
+        
+        function enableDarkMode() {
+            body.classList.add('dark-mode');
+            themeIcon.classList.remove('fa-moon');
+            themeIcon.classList.add('fa-sun');
+            localStorage.setItem('darkMode', 'enabled');
+        }
+        
+        function disableDarkMode() {
+            body.classList.remove('dark-mode');
+            themeIcon.classList.remove('fa-sun');
+            themeIcon.classList.add('fa-moon');
+            localStorage.setItem('darkMode', 'disabled');
+        }
+        
+        // --- SCROLL TO TOP ---
+        const scrollTopBtn = document.getElementById('scrollTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                scrollTopBtn.classList.add('visible');
+            } else {
+                scrollTopBtn.classList.remove('visible');
+            }
+        });
+        
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // --- ANIMACIONES DE ENTRADA ---
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        const fadeInObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+        
+        fadeElements.forEach(element => {
+            fadeInObserver.observe(element);
+        });
+        
+        // --- SECCIÓN 1: GRÁFICA DE CONTEXTO ---
+        const ctx = document.getElementById('researchChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Inflación Nacional', 'Aumento Renta (CDMX/Mérida)', 'Aumento Predial (Mérida)'],
+                datasets: [{
+                    label: 'Impacto Anual (%)',
+                    data: [6, 25, 30],
+                    backgroundColor: ['#94a3b8', '#ea580c', '#3b82f6'],
+                    borderRadius: 5
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { 
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return `${context.parsed.y}%`;
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: { 
+                        beginAtZero: true, 
+                        grid: { display: true, color: '#e2e8f0' }, 
+                        title: { display: true, text: 'Incremento Anual (%)' },
+                        ticks: {
+                            callback: function(value) {
+                                return value + '%';
+                            }
+                        }
+                    },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+        
+        // --- SECCIÓN 2: LÓGICA DEL SIMULADOR DE RENTA ---
+        function calculateRenta() {
+            const policyRadios = document.querySelectorAll('input[name="policyLevel"]');
+            const sliderActual = document.getElementById('sliderRentaActual');
+            const sliderNueva = document.getElementById('sliderRentaNueva');
+            const labelActual = document.getElementById('labelRentaActual');
+            const labelNueva = document.getElementById('labelRentaNueva');
+            const resAumento = document.getElementById('resAumentoTotal');
+            const resInjustificado = document.getElementById('resInjustificado');
+            const resCobertura = document.getElementById('resCobertura');
+            const resUsuario = document.getElementById('resUsuario');
+            const coverageResultBox = document.getElementById('coverageResultBox');
+            const resCoverageLabel = document.getElementById('resCoverageLabel');
+            
+            const selectedRadio = document.querySelector('input[name="policyLevel"]:checked');
+            const coverageFactor = parseFloat(selectedRadio.value);
+            const policyInfo = policyDetailsMap[selectedRadio.value];
+            
+            let actual = parseInt(sliderActual.value);
+            let nueva = parseInt(sliderNueva.value);
+            
+            // Constraint: New rent cannot be less than actual rent
+            if(nueva < actual) { 
+                nueva = actual; 
+                sliderNueva.value = actual; 
+            }
+            
+            labelActual.textContent = formatMoney(actual);
+            labelNueva.textContent = formatMoney(nueva);
+            
+            const aumentoBruto = nueva - actual;
+            const tolerancia = actual * 0.10;
+           
+            let incrementoInjustificado = aumentoBruto - tolerancia;
+            if (incrementoInjustificado < 0) incrementoInjustificado = 0;
+            
+            const cobertura = incrementoInjustificado * coverageFactor;
+            const pagoUsuario = aumentoBruto - cobertura;
+            
+            // Update UI styling and content
+            coverageResultBox.className = 'p-4 text-white rounded-lg shadow-lg border-2 border-white transition duration-500 pulse';
+            coverageResultBox.classList.add(policyInfo.bg);
+            
+            resCoverageLabel.textContent = `COBERTURA ${policyInfo.name.toUpperCase()} (${policyInfo.percentage})`;
+           
+            resAumento.textContent = formatMoney(aumentoBruto);
+            resInjustificado.textContent = formatMoney(incrementoInjustificado);
+            resCobertura.textContent = formatMoney(cobertura);
+            resUsuario.textContent = formatMoney(pagoUsuario);
+        }
+        
+        // Attach listeners for Renta
+        document.getElementById('sliderRentaActual').addEventListener('input', calculateRenta);
+        document.getElementById('sliderRentaNueva').addEventListener('input', calculateRenta);
+        document.querySelectorAll('input[name="policyLevel"]').forEach(radio => { 
+            radio.addEventListener('change', calculateRenta); 
+        });
+       
+        // --- SECCIÓN 3: LÓGICA DEL SIMULADOR DE EXPROPIACIÓN ---
+        function calculateExpropiacion() {
+            const exproPolicyRadios = document.querySelectorAll('input[name="exproPolicyLevel"]');
+            const sliderCompensacionOficial = document.getElementById('sliderCompensacionOficial');
+            const sliderValorJusto = document.getElementById('sliderValorJusto');
+            const labelCompensacionOficial = document.getElementById('labelCompensacionOficial');
+            const labelValorJusto = document.getElementById('labelValorJusto');
+            const resDiferenciaInsuficiente = document.getElementById('resDiferenciaInsuficiente');
+            const resIndemnizacion = document.getElementById('resIndemnizacion');
+            const resTotalCliente = document.getElementById('resTotalCliente');
+            const resExproCoberturaBox = document.getElementById('resExproCoberturaBox');
+            const resExproCoverageLabel = document.getElementById('resExproCoverageLabel');
+            
+            const selectedRadio = document.querySelector('input[name="exproPolicyLevel"]:checked');
+            const coverageFactor = parseFloat(selectedRadio.value);
+            const policyInfo = expropiationPolicyDetailsMap[selectedRadio.value];
+            
+            let officialComp = parseInt(sliderCompensacionOficial.value);
+            let fairValue = parseInt(sliderValorJusto.value);
+            
+            // Constraint: Fair value must be >= Official Comp
+            if (fairValue < officialComp) {
+                fairValue = officialComp;
+                sliderValorJusto.value = officialComp;
+            }
+           
+            labelCompensacionOficial.textContent = formatMoney(officialComp);
+            labelValorJusto.textContent = formatMoney(fairValue);
+           
+            const differenceInsuff = fairValue - officialComp;
+            const indemnization = differenceInsuff * coverageFactor;
+            const totalReceived = officialComp + indemnization;
+            
+            // Update UI styling and content
+            resExproCoberturaBox.className = 'p-4 text-white rounded-lg shadow-lg border-2 border-white transition duration-500 pulse';
+            resExproCoberturaBox.classList.add(policyInfo.bg);
+           
+            resExproCoverageLabel.textContent = `INDEMNIZACIÓN ${policyInfo.name.toUpperCase()} (${policyInfo.percentage})`;
+           
+            resDiferenciaInsuficiente.textContent = formatMoney(differenceInsuff);
+            resIndemnizacion.textContent = formatMoney(indemnization);
+            resTotalCliente.textContent = formatMoney(totalReceived);
+        }
+        
+        // Attach listeners for Expropiacion
+        document.getElementById('sliderCompensacionOficial').addEventListener('input', calculateExpropiacion);
+        document.getElementById('sliderValorJusto').addEventListener('input', calculateExpropiacion);
+        document.querySelectorAll('input[name="exproPolicyLevel"]').forEach(radio => { 
+            radio.addEventListener('change', calculateExpropiacion); 
+        });
+        
+        // Inicializar todas las simulaciones al cargar la página
+        window.onload = function() {
+            calculateRenta();
+            calculateExpropiacion();
+        }
+    </script>
+</body>
+</html>
